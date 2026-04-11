@@ -254,7 +254,7 @@ func (s *Scanner) scanArchive(ctx context.Context, archiveExt string, data []byt
 	}
 
 	var (
-		allMatches        []models.MatchInfo
+		allMatches        = make([]models.MatchInfo, 0)
 		totalBytesScanned int64
 		blobsScanned      int64
 	)
@@ -291,7 +291,7 @@ func (s *Scanner) scanArchive(ctx context.Context, archiveExt string, data []byt
 // skipping the .git internals directory.
 func (s *Scanner) scanGitRepo(ctx context.Context, repoPath string) (*models.ScanResult, error) {
 	var (
-		allMatches        []models.MatchInfo
+		allMatches        = make([]models.MatchInfo, 0)
 		totalBytesSeen    int64
 		totalBytesScanned int64
 		blobsSeen         int64
@@ -376,7 +376,7 @@ func (s *Scanner) scanBytes(data []byte, filePath *string, gitCommit *models.Git
 	scanDuration := time.Since(scanStart)
 	if err != nil {
 		slog.Warn("Titus scan error", "error", err)
-		return nil
+		return []models.MatchInfo{}
 	}
 	slog.Info("Titus ScanBytes completed",
 		"raw_matches", len(titusMatches),
